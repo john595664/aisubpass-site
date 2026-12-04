@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: var(--font-noto-serif), 'Songti SC', 'STSong', serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-highlight: var(--highlight);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  /* paper */
+  --background: oklch(0.975 0.005 130);
+  /* ink */
+  --foreground: oklch(0.24 0.012 165);
+  /* sheet white */
+  --card: oklch(0.995 0.002 130);
+  --card-foreground: oklch(0.24 0.012 165);
+  --popover: oklch(0.995 0.002 130);
+  --popover-foreground: oklch(0.24 0.012 165);
+  /* deep ledger green */
+  --primary: oklch(0.42 0.07 168);
+  --primary-foreground: oklch(0.985 0.004 130);
+  --secondary: oklch(0.94 0.012 150);
+  --secondary-foreground: oklch(0.3 0.04 168);
+  --muted: oklch(0.945 0.006 140);
+  --muted-foreground: oklch(0.47 0.012 165);
+  /* highlighter yellow */
+  --highlight: oklch(0.9 0.11 95);
+  --accent: oklch(0.9 0.11 95);
+  --accent-foreground: oklch(0.24 0.012 165);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.89 0.008 150);
+  --input: oklch(0.89 0.008 150);
+  --ring: oklch(0.42 0.07 168);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.prose-ledger {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--primary);
+  --tw-prose-bullets: var(--primary);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--highlight);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  font-size: 1.0625rem;
+}
+
+.prose-ledger :where(h2, h3) {
+  font-family: var(--font-serif);
+}
+
+.prose-ledger :where(blockquote) {
+  font-style: normal;
+  background: var(--card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding-block: 0.25em;
+}
+
+.prose-ledger :where(blockquote p)::before,
+.prose-ledger :where(blockquote p)::after {
+  content: none;
+}
