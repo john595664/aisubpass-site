@@ -59,16 +59,10 @@ export const metadata: Metadata = {
     },
   },
   generator: 'v0.app',
-  icons: {
-    icons: {
-        icon: [
-          {
-            url: '/logo.webp',
-          },
-        ],
+icons: {
+        icon: [{ url: '/logo.webp' }],
         apple: '/logo.webp',
       },
-}
 
 export const viewport: Viewport = {
   colorScheme: 'light',
